@@ -49,7 +49,7 @@ Postgres · regulated payments · KYC/AML · core banking integrations
 
 ## Previously
 
-- **Founder, Kwara** (2018 to 2025). B2B fintech for savings and credit cooperatives across Kenya, South Africa and the Philippines. $1B+ processed, 250+ institutions, $12M raised.
+- **Founder, Kwara** (2018 to 2026). B2B fintech for savings and credit cooperatives across Kenya, South Africa and the Philippines. $1B+ processed, 250+ institutions, $12M raised.
 - **VP Product, Lua** (2026). Developer tools, Workspaces and AI agent teams at an AI workspace platform.
 - **Founder, ASTRA Innovations** (inside the E.ON incubator). Built a $6B project pipeline across fifteen markets.
 - **E.ON** (2011 to 2017). Performance analytics on a 4GW renewables portfolio, and energy trading, in Düsseldorf.
