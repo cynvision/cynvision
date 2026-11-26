@@ -17,8 +17,8 @@ I am now building in the open, on the problem those two jobs put next to each ot
 In a safe-account scam the caller stays on the line and tells the victim what to say to their bank. A static warning is one more line in a conversation the scammer already controls, because the victim has been told the warning is coming and what to click.
 
 - **Five stages between the send button and the money, and the two that matter never call a model.** A signal layer scores what the bank can observe by itself. A rule table decides. Triage and the intervention agent sit in between and advise.
-- **Models advise, rules decide, enforced by the type system.** `decide()` is the only function that can end a payment, and everything it reads from a model is advisory. A test asserts that a model at 95% confidence, with no contradiction and no signal score, still cannot hold a payment.
-- **Contradictions and impressions are kept apart.** An answer that conflicts with something observed ("nobody, it is just me", while a call is in progress) is a fact the rule table can act on alone. An answer that merely sounds scripted is weighed far more cautiously, because a false positive here delays someone's house deposit.
+- **Models advise, rules decide.** A payment is decided in one place, `decide()`, and whatever it reads from a model is one input to a rule a person can read. Tests assert that a coaching detector at 95% confidence, with no contradiction and low caution, cannot hold a payment, and that a triage model cannot raise caution and then satisfy its own rule.
+- **Contradictions and impressions are kept apart.** An answer that conflicts with something observed ("nobody, it is just me", while a call is in progress) can fire a rule. An answer that merely sounds scripted appears in no rule condition, because a false positive here delays someone's house deposit.
 - **Every decision is reproducible from logged inputs**, carrying the rule that fired and a case note, so it can be explained to a customer, an ombudsman or a regulator without rerunning a model and hoping it says the same thing twice.
 - **An adversarial test set.** Ten scenarios where the scammer gets a turn before every victim reply, built so no single observable separates scams from legitimate payments. A scam where the caller had the victim hang up first. A scam where the payee account really is in the payer's own name. A genuine car purchase made on the phone to the seller. A test fails the build if any one signal ever does separate the two groups, because then the scores would be measuring a lookup table.
 - **Offline mode refuses to print scores.** The whole pipeline runs with no API key against fixed-rule stubs, and deliberately produces no table, because the table would measure the stubs rather than the design.
@@ -49,10 +49,10 @@ Postgres · regulated payments · KYC/AML · core banking integrations
 
 ## Previously
 
-- **Founder, Kwara** (2018–2025). B2B fintech for savings and credit cooperatives across Kenya, South Africa and the Philippines. $1B+ processed, 250+ institutions, $12M raised. Chair of the board since 2024.
+- **Founder, Kwara** (2018 to 2025). B2B fintech for savings and credit cooperatives across Kenya, South Africa and the Philippines. $1B+ processed, 250+ institutions, $12M raised.
 - **VP Product, Lua** (2026). Developer tools, Workspaces and AI agent teams at an AI workspace platform.
 - **Founder, ASTRA Innovations** (inside the E.ON incubator). Built a $6B project pipeline across fifteen markets.
-- **E.ON** (2011–2017). Performance analytics on a 4GW renewables portfolio, and energy trading, in Düsseldorf.
+- **E.ON** (2011 to 2017). Performance analytics on a 4GW renewables portfolio, and energy trading, in Düsseldorf.
 - **Yale**, electrical engineering. Neural-network medical imaging research, then production credit-risk models.
 
 📍 Berlin · [cynthiawandia.com](https://cynthiawandia.com) · [LinkedIn](https://www.linkedin.com/in/cynthiawandia/)
