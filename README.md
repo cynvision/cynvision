@@ -1,58 +1,73 @@
 # Cynthia Wandia
 
-**Building AI products for regulated money.**
+**I build AI products for regulated money.**
 
-I founded [Kwara](https://kwara.com) and scaled it from zero to a B2B fintech platform that has processed $1B+ in transactions for 250+ regulated financial institutions across East Africa and Southeast Asia. Most recently VP Product at Lua, an AI workspace platform, leading developer tools, Workspaces and AI agent teams.
+I founded [Kwara](https://kwara.com) and took it from zero to $1B+ processed for 250+ regulated financial institutions. Then I led product at Lua, an AI agent platform. Now I work in the open on what an agent should be allowed to do inside a system that moves real money.
 
-I am now building in the open, on the problem those two jobs put next to each other: what happens when agents are given authority inside systems that move real money.
+Berlin, relocating to London or the US. [cynthiawandia.com](https://cynthiawandia.com), [LinkedIn](https://www.linkedin.com/in/cynthiawandia/)
 
-**Open source:** [**secondvoice**](https://github.com/cynvision/secondvoice), an assistant inside the banking app that interrupts safe-account scams, with a harness that tests it against victims who have been coached to lie.
-
----
-
-## What I am building
+## Building
 
 ### [Second Voice](https://github.com/cynvision/secondvoice)
 
-In a safe-account scam the caller stays on the line and tells the victim what to say to their bank. A static warning is one more line in a conversation the scammer already controls, because the victim has been told the warning is coming and what to click.
+Version 0.1, in TypeScript, under the MIT licence.
 
-- **Five stages between the send button and the money, and the two that matter never call a model.** A signal layer scores what the bank can observe by itself. A rule table decides. Triage and the intervention agent sit in between and advise.
-- **Models advise, rules decide.** A payment is decided in one place, `decide()`, and whatever it reads from a model is one input to a rule a person can read. Tests assert that a coaching detector at 95% confidence, with no contradiction and low caution, cannot hold a payment, and that a triage model cannot raise caution and then satisfy its own rule.
-- **Contradictions and impressions are kept apart.** An answer that conflicts with something observed ("nobody, it is just me", while a call is in progress) can fire a rule. An answer that merely sounds scripted appears in no rule condition, because a false positive here delays someone's house deposit.
-- **Every decision is reproducible from logged inputs**, carrying the rule that fired and a case note, so it can be explained to a customer, an ombudsman or a regulator without rerunning a model and hoping it says the same thing twice.
-- **An adversarial test set.** Ten scenarios where the scammer gets a turn before every victim reply, built so no single observable separates scams from legitimate payments. A scam where the caller had the victim hang up first. A scam where the payee account really is in the payer's own name. A genuine car purchase made on the phone to the seller. A test fails the build if any one signal ever does separate the two groups, because then the scores would be measuring a lookup table.
-- **Offline mode refuses to print scores.** The whole pipeline runs with no API key against fixed-rule stubs, and deliberately produces no table, because the table would measure the stubs rather than the design.
+In a safe-account scam the caller stays on the line and tells the victim what to say to their bank. A static warning is one more line in a conversation the scammer already controls.
 
-No results are published yet. The measures table is blank on purpose and will be filled from a published run, with every transcript.
+Second Voice is an assistant inside the banking app. It opens a short conversation before the money moves, and a rule table decides what happens next. The test harness simulates victims who have been coached to lie, and a scammer who keeps coaching them.
 
----
+Five stages sit between the send button and the money. Two of them never call a model.
 
-## How I build
+| Stage | Decided by | What it does |
+| --- | --- | --- |
+| 1. Signal layer | Rules | Scores what the bank can observe without asking anyone anything. |
+| 2. Triage | A model | Names the scam the pattern resembles. It can ask for one step more caution and never for less. |
+| 3. Intervention | A model | Runs the conversation from a playbook. Six messages at most. |
+| 4. Coaching detector | A model | Reports contradictions with what the bank saw, and impressions, as two separate lists. |
+| 5. Policy engine | Rules | An ordered rule table. First match wins, and the rule that fired goes in the audit trail. |
 
-- Put the irreversible decision behind rules a person can read, and let the model advise into it.
-- Build the test set to punish the shortcut you would otherwise take.
-- Separate what was observed from what was inferred, everywhere, including in the logs.
+[Run the rule table](https://cynthiawandia.com/#engine). No results are published yet.
+
+### Two more repositories
+
+- [send-or-hold](https://github.com/cynvision/send-or-hold) is the check that sits between an agent's drafted reply and the customer. The essay is [Should the agent send this?](https://cynthiawandia.com/writing/should-the-agent-send-this/)
+- [first-agent](https://github.com/cynvision/first-agent) is a scorecard for choosing the first workflow to give an agent: five tests, five warning signs and three gates. The essay is [Where to put the first agent.](https://cynthiawandia.com/writing/where-to-put-the-first-agent/)
+
+### Warrant
+
+A design document, version 0.1. Operational memory for agents that act over time. [Read the seven failures](https://cynthiawandia.com/writing/what-a-production-agent-forgets/)
+
+## Five rules I build by
+
+Each one shows up in the Second Voice repository as a test, a refusal or a stated limit.
+
+- Put the irreversible decision behind rules a person can read.
+- Build the test set to punish the shortcut.
+- Keep what was observed apart from what was inferred.
 - Publish the transcript behind the number, or do not publish the number.
-- Say what is held back and why, rather than implying the whole thing is open.
+- Say what is not built yet.
 
----
+[Read the argument, and what it costs](https://cynthiawandia.com/writing/models-advise-rules-decide/)
 
-## Stack
+## Record
 
-```
-TypeScript (strict) · Node · Zod · Anthropic SDK · Python
-Structured outputs · LLM evaluation harnesses · adversarial simulation
-Postgres · regulated payments · KYC/AML · core banking integrations
-```
+| When | Where | What |
+| --- | --- | --- |
+| Sep to Nov 2026 | Lua, VP Product | An AI agent platform for enterprises. I led product across developer tools, workspaces and agent teams, and moved the product from bespoke builds towards self-serve. I defined success for an agent's task and set release criteria on measured outcomes. |
+| 2018 to 2026 | Kwara, Founder | A B2B fintech for credit unions in Kenya, South Africa and the Philippines. 250+ regulated institutions, over $1B processed, $12M raised. I built enterprise sales from zero and shipped machine-learning underwriting that took disbursements up 10x. |
+| 2026 | Impact Investment Fund, Singapore, contract | Building a new fintech vertical out of three existing platforms for a pioneer of gender-lens impact investing. |
+| 2011 to 2017 | E.ON and ASTRA Innovations | Performance analytics on a 4GW renewables portfolio and energy trading in Düsseldorf. Then I founded ASTRA Innovations inside the E.ON incubator and built a $6B project pipeline across fifteen markets. |
+| 2009 | Yale, B.Sc. Electrical Engineering | Senior thesis: a neural network for tumour detection. Before that, a trading desk at Lehman Brothers in New York in 2008. |
 
----
+## What I work in
 
-## Previously
+TypeScript in strict mode, Node, Zod, the Anthropic SDK and Python. Structured outputs, LLM evaluation harnesses and adversarial simulation. Postgres, regulated payments, KYC and AML, and core banking integrations.
 
-- **Founder, Kwara** (2018 to 2026). B2B fintech for savings and credit cooperatives across Kenya, South Africa and the Philippines. $1B+ processed, 250+ institutions, $12M raised.
-- **VP Product, Lua** (2026). Developer tools, Workspaces and AI agent teams at an AI workspace platform.
-- **Founder, ASTRA Innovations** (inside the E.ON incubator). Built a $6B project pipeline across fifteen markets.
-- **E.ON** (2011 to 2017). Performance analytics on a 4GW renewables portfolio, and energy trading, in Düsseldorf.
-- **Yale**, electrical engineering. Neural-network medical imaging research, then production credit-risk models.
+## Writing
 
-📍 Berlin · [cynthiawandia.com](https://cynthiawandia.com) · [LinkedIn](https://www.linkedin.com/in/cynthiawandia/)
+- [Where to put the first agent.](https://cynthiawandia.com/writing/where-to-put-the-first-agent/)
+- [Should the agent send this?](https://cynthiawandia.com/writing/should-the-agent-send-this/)
+- [Bets, not features.](https://cynthiawandia.com/writing/bets-not-features/)
+- [Models advise. Rules decide.](https://cynthiawandia.com/writing/models-advise-rules-decide/)
+- [What a production agent forgets.](https://cynthiawandia.com/writing/what-a-production-agent-forgets/)
+- [Build the test set to punish the shortcut.](https://cynthiawandia.com/writing/build-the-test-set-to-punish-the-shortcut/)
